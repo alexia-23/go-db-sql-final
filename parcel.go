@@ -70,6 +70,10 @@ func (s ParcelStore) GetByClient(client int) ([]Parcel, error) {
 		}
 		res = append(res, p)
 	}
+	err = rows.Err()
+	if err != nil {
+		return nil, fmt.Errorf("ошибка при обходе результатов: %v", err)
+	}
 
 	return res, nil
 }

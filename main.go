@@ -99,6 +99,7 @@ func (s ParcelService) Delete(number int) error {
 func main() {
 	// настройте подключение к БД
 	db, err := sql.Open("sqlite", "tracker.db")
+	defer db.Close()
 	if err != nil {
 		panic(err)
 	}

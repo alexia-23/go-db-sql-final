@@ -33,6 +33,10 @@ func getTestParcel() Parcel {
 func TestAddGetDelete(t *testing.T) {
 	// prepare
 	db, err := sql.Open("sqlite", "tracker.db")
+	defer db.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
 	store := NewParcelStore(db)
 	parcel := getTestParcel()
 
@@ -56,13 +60,17 @@ func TestAddGetDelete(t *testing.T) {
 	err = store.Delete(id)
 	require.NoError(t, err)
 	p, err = store.Get(id)
-	assert.Equal(t, ErrParcelNotFound, err)
+	assert.ErrorIs(t, ErrParcelNotFound, err)
 }
 
 // TestSetAddress проверяет обновление адреса
 func TestSetAddress(t *testing.T) {
 	// prepare
 	db, err := sql.Open("sqlite", "tracker.db")
+	defer db.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
 	store := NewParcelStore(db)
 	parcel := getTestParcel()
 
@@ -89,6 +97,10 @@ func TestSetAddress(t *testing.T) {
 func TestSetStatus(t *testing.T) {
 	// prepare
 	db, err := sql.Open("sqlite", "tracker.db")
+	defer db.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
 	store := NewParcelStore(db)
 	parcel := getTestParcel()
 
@@ -116,6 +128,10 @@ func TestSetStatus(t *testing.T) {
 func TestGetByClient(t *testing.T) {
 	// prepare
 	db, err := sql.Open("sqlite", "tracker.db")
+	defer db.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
 	store := NewParcelStore(db)
 
 	parcels := []Parcel{
@@ -156,6 +172,8 @@ func TestGetByClient(t *testing.T) {
 		// в parcelMap лежат добавленные посылки, ключ - идентификатор посылки, значение - сама посылка
 		// убедитесь, что все посылки из storedParcels есть в parcelMap
 		// убедитесь, что значения полей полученных посылок заполнены верно
-		assert.Equal(t, parcelMap[parcel.Number], parcel)
+		expected, ok := parcelMap[parcel.Number]
+		assert.True(t, ok)
+		assert.Equal(t, expected, parcel)
 	}
 }
